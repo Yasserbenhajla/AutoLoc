@@ -3,6 +3,7 @@ package tn.esprit.yasserbenhajla_4cce10.repository;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import tn.esprit.yasserbenhajla_4cce10.domain.CategorieVehicule;
 import tn.esprit.yasserbenhajla_4cce10.domain.StatutVehicule;
 import tn.esprit.yasserbenhajla_4cce10.domain.Vehicule;
@@ -38,4 +39,8 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // K10 — véhicules sans agence
     List<Vehicule> findByAgenceIsNull();
+
+    // nombre de véhicules disponibles
+    @Query("SELECT COUNT(v) FROM Vehicule v WHERE v.statut = tn.esprit.yasserbenhajla_4cce10.domain.StatutVehicule.DISPONIBLE")
+    long countVehicule();
 }

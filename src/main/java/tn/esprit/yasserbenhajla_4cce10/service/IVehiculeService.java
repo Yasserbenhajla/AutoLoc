@@ -49,4 +49,6 @@ public interface IVehiculeService {
     List<VehiculeResumeDTO> findByAgence(Long agenceId);                                          // K9
 
     List<VehiculeResumeDTO> findSansAgence();                                                     // K10
+
+    void vehiculesDispo();
 }

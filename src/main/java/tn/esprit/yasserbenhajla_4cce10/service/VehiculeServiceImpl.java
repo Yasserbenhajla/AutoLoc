@@ -3,6 +3,7 @@ package tn.esprit.yasserbenhajla_4cce10.service;
 import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.yasserbenhajla_4cce10.domain.Agence;
@@ -18,7 +19,7 @@ import tn.esprit.yasserbenhajla_4cce10.web.dto.VehiculeRequestDTO;
 import tn.esprit.yasserbenhajla_4cce10.web.dto.VehiculeResponseDTO;
 import tn.esprit.yasserbenhajla_4cce10.web.dto.VehiculeResumeDTO;
 import tn.esprit.yasserbenhajla_4cce10.web.mapper.VehiculeMapper;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeService {
@@ -222,5 +223,12 @@ public class VehiculeServiceImpl implements IVehiculeService {
         if (valeur == null || valeur.isBlank()) {
             throw new IllegalArgumentException(message);
         }
+    }
+    @Override
+    @Transactional(readOnly = true)
+    public void vehiculesDispo() {
+        log.debug("In methode VehiculesDispo");
+        log.info("vehicules dispo : {}", vehiculeRepository.countVehicule());
+        log.warn("Verifier .....");
     }
 }
